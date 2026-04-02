@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+}
+
+model ConsignmentLead {
+  id          String    @id @default(cuid())
+  ebayUrl     String
+  watchBrand  String
+  watchModel  String
+  askingPrice Float
+  sellerName  String?
+  sellerEmail String?
+  sellerPhone String?
+  notes       String?
+  status      String    @default("Not Contacted")
+  contactedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Chrono24Link {
+  id        String   @id @default(cuid())
+  url       String
+  brand     String
+  model     String
+  price     Float?
+  notes     String?
+  category  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Credential {
+  id        String   @id @default(cuid())
+  platform  String
+  username  String
+  password  String
+  url       String?
+  notes     String?
+  category  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
